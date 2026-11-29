@@ -1265,7 +1265,7 @@
   ],
   "uncertain": [
    {
-    "edge": "R:b3fdf59987",
+    "edge": "R:2cfa5e2574",
     "why": [
      "needs_review",
      "subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
@@ -1276,13 +1276,6 @@
     "why": [
      "needs_review",
      "subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
-    ]
-   },
-   {
-    "edge": "R:2cfa5e2574",
-    "why": [
-     "needs_review",
-     "subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
     ]
    },
    {
@@ -1297,6 +1290,13 @@
     "why": [
      "needs_review",
      "subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
+    ]
+   },
+   {
+    "edge": "R:b3fdf59987",
+    "why": [
+     "needs_review",
+     "subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
     ]
    }
   ]
@@ -3518,24 +3518,6 @@
   ],
   "uncertain": [
    {
-    "edge": "R:e745caf967",
-    "why": [
-     "hedged"
-    ]
-   },
-   {
-    "edge": "R:6ef1c181b6",
-    "why": [
-     "hedged"
-    ]
-   },
-   {
-    "edge": "R:3fab2701d7",
-    "why": [
-     "hedged"
-    ]
-   },
-   {
     "edge": "R:4fc67016ad",
     "why": [
      "hedged"
@@ -3548,7 +3530,25 @@
     ]
    },
    {
+    "edge": "R:e745caf967",
+    "why": [
+     "hedged"
+    ]
+   },
+   {
+    "edge": "R:6ef1c181b6",
+    "why": [
+     "hedged"
+    ]
+   },
+   {
     "edge": "R:34b3eca17d",
+    "why": [
+     "hedged"
+    ]
+   },
+   {
+    "edge": "R:3fab2701d7",
     "why": [
      "hedged"
     ]
@@ -6507,25 +6507,7 @@
   ],
   "uncertain": [
    {
-    "edge": "R:6ef1c181b6",
-    "why": [
-     "hedged"
-    ]
-   },
-   {
-    "edge": "R:665966f364",
-    "why": [
-     "hedged"
-    ]
-   },
-   {
-    "edge": "R:387b947927",
-    "why": [
-     "hedged"
-    ]
-   },
-   {
-    "edge": "R:b113e63e89",
+    "edge": "R:4fc67016ad",
     "why": [
      "hedged"
     ]
@@ -6537,13 +6519,31 @@
     ]
    },
    {
+    "edge": "R:387b947927",
+    "why": [
+     "hedged"
+    ]
+   },
+   {
+    "edge": "R:665966f364",
+    "why": [
+     "hedged"
+    ]
+   },
+   {
     "edge": "R:3fab2701d7",
     "why": [
      "hedged"
     ]
    },
    {
-    "edge": "R:4fc67016ad",
+    "edge": "R:6ef1c181b6",
+    "why": [
+     "hedged"
+    ]
+   },
+   {
+    "edge": "R:b113e63e89",
     "why": [
      "hedged"
     ]
@@ -9198,7 +9198,13 @@
   ],
   "uncertain": [
    {
-    "edge": "R:b3fdf59987",
+    "edge": "R:4fc67016ad",
+    "why": [
+     "hedged"
+    ]
+   },
+   {
+    "edge": "R:2cfa5e2574",
     "why": [
      "needs_review",
      "subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
@@ -9212,33 +9218,13 @@
     ]
    },
    {
-    "edge": "R:665966f364",
-    "why": [
-     "hedged"
-    ]
-   },
-   {
     "edge": "R:387b947927",
     "why": [
      "hedged"
     ]
    },
    {
-    "edge": "R:2cfa5e2574",
-    "why": [
-     "needs_review",
-     "subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
-    ]
-   },
-   {
     "edge": "R:40dcb0566e",
-    "why": [
-     "needs_review",
-     "subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
-    ]
-   },
-   {
-    "edge": "R:47f2658b4f",
     "why": [
      "needs_review",
      "subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
@@ -9251,9 +9237,23 @@
     ]
    },
    {
-    "edge": "R:4fc67016ad",
+    "edge": "R:665966f364",
     "why": [
      "hedged"
+    ]
+   },
+   {
+    "edge": "R:47f2658b4f",
+    "why": [
+     "needs_review",
+     "subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
+    ]
+   },
+   {
+    "edge": "R:b3fdf59987",
+    "why": [
+     "needs_review",
+     "subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
     ]
    }
   ]
@@ -10473,64 +10473,7 @@
   ],
   "uncertain": [
    {
-    "edge": "R:b3fdf59987",
-    "why": [
-     "needs_review",
-     "subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
-    ]
-   },
-   {
-    "edge": "R:6ef1c181b6",
-    "why": [
-     "hedged"
-    ]
-   },
-   {
-    "edge": "R:f4c2774b5a",
-    "why": [
-     "needs_review",
-     "subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
-    ]
-   },
-   {
-    "edge": "R:665966f364",
-    "why": [
-     "hedged"
-    ]
-   },
-   {
-    "edge": "R:47f2658b4f",
-    "why": [
-     "needs_review",
-     "subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
-    ]
-   },
-   {
-    "edge": "R:34b3eca17d",
-    "why": [
-     "hedged"
-    ]
-   },
-   {
-    "edge": "R:387b947927",
-    "why": [
-     "hedged"
-    ]
-   },
-   {
-    "edge": "R:f533c77089",
-    "why": [
-     "indirect"
-    ]
-   },
-   {
-    "edge": "R:e745caf967",
-    "why": [
-     "hedged"
-    ]
-   },
-   {
-    "edge": "R:b113e63e89",
+    "edge": "R:4fc67016ad",
     "why": [
      "hedged"
     ]
@@ -10543,24 +10486,16 @@
     ]
    },
    {
-    "edge": "R:d864fd647c",
+    "edge": "R:f4c2774b5a",
     "why": [
      "needs_review",
-     "subject 'humic acid/reduced graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
+     "subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
     ]
    },
    {
-    "edge": "R:05577cb609",
+    "edge": "R:e745caf967",
     "why": [
-     "needs_review",
-     "subject 'humic acid/reduced graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
-    ]
-   },
-   {
-    "edge": "R:b2e05b45a0",
-    "why": [
-     "needs_review",
-     "object 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
+     "hedged"
     ]
    },
    {
@@ -10571,6 +10506,13 @@
     ]
    },
    {
+    "edge": "R:d864fd647c",
+    "why": [
+     "needs_review",
+     "subject 'humic acid/reduced graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
+    ]
+   },
+   {
     "edge": "R:4e1ef8e791",
     "why": [
      "needs_review",
@@ -10578,7 +10520,20 @@
     ]
    },
    {
-    "edge": "R:3fab2701d7",
+    "edge": "R:6ef1c181b6",
+    "why": [
+     "hedged"
+    ]
+   },
+   {
+    "edge": "R:05577cb609",
+    "why": [
+     "needs_review",
+     "subject 'humic acid/reduced graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
+    ]
+   },
+   {
+    "edge": "R:387b947927",
     "why": [
      "hedged"
     ]
@@ -10591,9 +10546,54 @@
     ]
    },
    {
-    "edge": "R:4fc67016ad",
+    "edge": "R:f533c77089",
+    "why": [
+     "indirect"
+    ]
+   },
+   {
+    "edge": "R:b113e63e89",
     "why": [
      "hedged"
+    ]
+   },
+   {
+    "edge": "R:b2e05b45a0",
+    "why": [
+     "needs_review",
+     "object 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
+    ]
+   },
+   {
+    "edge": "R:665966f364",
+    "why": [
+     "hedged"
+    ]
+   },
+   {
+    "edge": "R:34b3eca17d",
+    "why": [
+     "hedged"
+    ]
+   },
+   {
+    "edge": "R:3fab2701d7",
+    "why": [
+     "hedged"
+    ]
+   },
+   {
+    "edge": "R:47f2658b4f",
+    "why": [
+     "needs_review",
+     "subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
+    ]
+   },
+   {
+    "edge": "R:b3fdf59987",
+    "why": [
+     "needs_review",
+     "subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review"
     ]
    }
   ]

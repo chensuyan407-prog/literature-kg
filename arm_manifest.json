@@ -17,8 +17,8 @@
  "execution": {
   "log_path": "execution/run.log",
   "exit_code": 0,
-  "ran_at": "2026-11-28T15:14:20.134736Z",
-  "wall_time_s": 6.27,
+  "ran_at": "2026-11-29T15:21:45.692472Z",
+  "wall_time_s": 8.28,
   "ran_by": "agent",
   "artifacts": [
    {
@@ -40,7 +40,7 @@
     "path": "execution/results/case1/output/result.json",
     "type": "data",
     "format": "json",
-    "checksum_sha256": "8a4784de71fda4227a505797537d0dcc762eb678f12e8d3e9a8e8487abce4b59"
+    "checksum_sha256": "2a29a612b89b0a6eba717d83437aeaaf28c828865035ae1d4996b4bd04ddb4d1"
    },
    {
     "id": "case1_graph",
@@ -68,7 +68,7 @@
     "path": "execution/results/case1/output/queries.md",
     "type": "data",
     "format": "other",
-    "checksum_sha256": "b71d33091c4f3f6d870aed02c3844b3b6065a5dfe2fa42cf44804432a102cab9"
+    "checksum_sha256": "725484389ade86d7ae6380f3f3593efc2ce6231671479c798443165611a20113"
    },
    {
     "id": "case1_overview_png",
