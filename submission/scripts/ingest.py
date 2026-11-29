@@ -23,6 +23,8 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kglib import read_json, write_json, write_jsonl, sha256_file, norm_text  # noqa: E402
 
+# a PDF whose share of text-less pages exceeds this makes the input 'partial'; below it, a warning only
+PDF_NO_TEXT_MAX_SHARE = 0.2
 TEXT_KEYS = ["text", "content", "body", "paragraph", "para_text", "plain_text", "value", "p", "sentence"]
 ID_KEYS = ["paragraph_id", "para_id", "pid", "paragraphId", "jats_id", "p_id", "block_id", "id", "anchor"]
 SRC_KEYS = ["source_id", "sourceId", "paper_id", "doc_id", "document_id", "article_id", "source"]
@@ -548,9 +550,13 @@ def main():
                     warnings.append(f"{b}: {err}")
                     degraded.append(f"{b}: {err}")
                 if info.get("pages_without_text"):
-                    degraded.append(f"{b}: pages without text layer {info['pages_without_text'][:30]}")
-                    warnings.append(f"{b}: {len(info['pages_without_text'])}/{info['pages_total']} page(s) without text layer "
-                                    f"(scanned/image-only, not OCRed): pages {info['pages_without_text'][:30]}")
+                    # figure-only / graphical-abstract pages are normal in journal PDFs: only a large text-less share degrades the input
+                    no_text, total = len(info["pages_without_text"]), max(info.get("pages_total") or 0, 1)
+                    msg = (f"{b}: {no_text}/{total} page(s) without text layer (scanned/image-only, not OCRed): "
+                           f"pages {info['pages_without_text'][:30]}")
+                    warnings.append(msg)
+                    if no_text / total > PDF_NO_TEXT_MAX_SHARE:
+                        degraded.append(msg)
                 rec.update({"paragraphs": len(ps), "role": "pdf", "location_kind": "pdf_text_layer", "pdf": info})
                 for p in ps:
                     p["role"] = "pdf"

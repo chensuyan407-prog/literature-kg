@@ -207,6 +207,14 @@ def to_md(q, r):
              + f" → **{r['status']}** ({len(r['nodes'])} nodes, {len(r['edges'])} edges)", ""]
     if r.get("reason"):
         lines.append(f"Reason: {r['reason']}\n")
+    if r["edges"]:  # answer first: what matched, where, how strong; the evidence table follows
+        by_src, by_st = {}, {}
+        for e in r["edges"]:
+            by_src[e["source_id"]] = by_src.get(e["source_id"], 0) + 1
+            by_st[e["strength"]] = by_st.get(e["strength"], 0) + 1
+        lines += [f"**Answer:** {len(r['edges'])} matching relations — "
+                  + ", ".join(f"{k}: {v}" for k, v in sorted(by_src.items()))
+                  + "; strength: " + ", ".join(f"{k} {v}" for k, v in sorted(by_st.items())) + ".", ""]
     for n in r.get("notes", []):
         lines.append(f"> {n}\n")
     if r["edges"]:
