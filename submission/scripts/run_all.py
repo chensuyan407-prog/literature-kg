@@ -171,14 +171,16 @@ def main():
     extracted = {e["source_id"] for e in g.get("edges", []) if e["predicate"] != "AUTHOR_OF"}
     problems = []
     if rc_b != 0:
-        problems.append("build_graph failed")
+        problems.append("failure_trigger: build_graph failed")
     for s in srcs:
         if s.get("paragraph_count") and s["source_id"] not in extracted:
-            problems.append(f"no evidence-bound relation for source {s['source_id']}")
+            problems.append(f"partial_trigger: source {s['source_id']} has {s['paragraph_count']} paragraph(s) but no non-author evidence-bound relation")
     ok_q = [q for q in queries if q["status"] == "ok"]
     if len(ok_q) < 3:
-        problems.append(f"only {len(ok_q)} queries returned results (need >=3)")
-    problems += [f"input: {r}" for r in ing.get("partial_reasons", [])]
+        problems.append(f"partial_trigger: only {len(ok_q)} queries returned results (need >=3)")
+    if ing.get("status") != "ok":
+        problems.append(f"partial_trigger: ingest status is {ing.get('status')!r}, expected 'ok'")
+    problems += [f"partial_trigger: ingest: {r}" for r in ing.get("partial_reasons", [])]
     status = "failed" if rc_b != 0 or not g.get("nodes") else ("partial" if problems or ing.get("status") != "ok" else "success")
     uncertainty = list(notes.get("uncertainty", []))
     uncertainty += [f"{c['kind']}: {c.get('names') or c.get('abbreviation') or c.get('key')} — {c.get('reason', '')}" for c in g.get("conflicts", [])]

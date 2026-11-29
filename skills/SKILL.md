@@ -28,8 +28,9 @@ Use `python` (or `python3` if `python` is absent) with the skill scripts directo
 
 1. **Ingest**: Run Step A. Check `/app/work/corpus/ingest_report.json` (`sources[].corpus_file`, `location_kind`, `warnings`). Organiser JSON/JATS IDs (`p-0012`) are **not PDF pages**. PDF text layers give `p<page>-para<n>` (real pages); `.md`/`.txt` give `selfmade-mdNNN`. Root DOI/title/authors in `case.json` belong to the **primary** paper only.
 2. **Chunked Extract (MANDATORY: `<=12` entities + `<=12` relations per call, `<6k` tokens per reply)**:
+   - **Query first**: turn `task.md` into 3–5 answerable questions. For each, capture the minimum entities, relations, values, units, conditions, and evidence needed; then expand to supporting context. Prioritise at least one non-author relation per paper and three queries that return results.
    - Read `/app/work/corpus/<safe_source_id>.txt` (`[paragraph_id] (section) text`).
-   - **Never** output a huge JSON file in one turn. Write small chunks (`<=12` entities + `<=12` relations) using `kg_add.py` (pass `paragraph_id` + `anchor` = first ~6 words of the sentence; `kg_add.py` expands `anchor` into a verbatim `quote` from `work/corpus/`).
+   - **Never** put large JSON on the command line. Write chunks to a UTF-8 JSON file and pass `--data @/path/to/chunk.json`; use `paragraph_id` + a distinctive `anchor` from the evidence sentence. `kg_add.py` expands the anchor to a verbatim quote and stops the chunk if the anchor cannot be matched.
    - For large papers (>30 entities/relations), split into `.part1.json`, `.part2.json`, etc. via `--out /app/work/extract/<safe_source_id>.part2.json`.
    - Write primary paper first and run Step C once for an early honest partial result.
 3. **Cross-paper & Conflicts** (optional `/app/work/extract/alignment_overrides.json`):
@@ -38,7 +39,7 @@ Use `python` (or `python3` if `python` is absent) with the skill scripts directo
 4. **Queries** (`/app/work/queries.json`, `>= 3` real questions from `task.md`):
    ops: `find NAME` · `neighbors NAME` · `path A B` · `type TYPE` · `predicate P1,P2` · `shared` · `uncertain` · `evidence ID`.
    (`shared`, `type Measurement`, `uncertain` are also added automatically).
-5. **Run & Fix**: Run Step C. Fix `REJECTED` items using `find_text.py` (max 2 rounds; leave remaining rejected items honestly listed in `result.json`). Optional: `/app/work/contract_fill.json` for non-graph `output_contract` fields; `/app/work/notes.json` (`{"uncertainty":[...],"not_reported":[...]}`).
+5. **Run & Fix**: Run Step C. Review `status_detail`, `check_report.json`, `ingest_report.json`, and rejections grouped by reason. Use `find_text.py` to batch-locate anchors, then repair high-value rejected items that affect task answers, reported values, or conditions; leave other rejected items honestly listed. Avoid repeated one-item repair cycles. Optional: `/app/work/contract_fill.json` for non-graph `output_contract` fields; `/app/work/notes.json` (`{"uncertainty":[...],"not_reported":[...]}`).
 
 ## 3. Extract Schema & Minimal Example
 

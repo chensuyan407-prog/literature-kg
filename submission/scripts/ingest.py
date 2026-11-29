@@ -13,7 +13,6 @@ field and an id field is taken as a paragraph; the source is inherited from the
 object, its ancestors, the manifest file mapping or the file name (primary/secondary).
 """
 import argparse
-import glob
 import os
 import re
 import sys
@@ -32,8 +31,9 @@ SEC_KEYS = ["section", "section_title", "sec_title", "heading", "section_path", 
 def find_files(inp):
     root = inp if os.path.isdir(inp) else os.path.dirname(os.path.abspath(inp))
     files = []
-    for pat in ("*", "*/*", "*/*/*"):
-        files += [f for f in glob.glob(os.path.join(root, pat)) if os.path.isfile(f)]
+    for base, dirs, names in os.walk(root):
+        dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+        files.extend(os.path.join(base, name) for name in names)
     return root, sorted(set(files))
 
 

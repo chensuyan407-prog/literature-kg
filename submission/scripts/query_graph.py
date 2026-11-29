@@ -205,6 +205,14 @@ def to_md(q, r):
     lines = [f"### {q.get('id', '')}: {q.get('question', '')}", "", f"`{r['op']} {' '.join(map(str, r['args']))}`"
              + (f" predicate={r['predicate']}" if r.get("predicate") else "") + (f" source={r['source']}" if r.get("source") else "")
              + f" → **{r['status']}** ({len(r['nodes'])} nodes, {len(r['edges'])} edges)", ""]
+    # Lead with the graph's direct answer, then show the full evidence table.
+    if r["edges"]:
+        claims = [f"{e['subject']} —{e['predicate']}→ {e['object']}" for e in r["edges"][:3]]
+        lines += ["**Answer:** " + "; ".join(claims) + (f"; +{len(r['edges']) - 3} more relation(s) below" if len(r["edges"]) > 3 else ""), ""]
+    elif r.get("reason"):
+        lines += [f"**Answer:** {r['reason']}", ""]
+    elif r.get("op") == "shared" and r.get("per_concept"):
+        lines += ["**Answer:** " + "; ".join(x["concept"] for x in r["per_concept"][:8]) + ("; additional shared concepts below" if len(r["per_concept"]) > 8 else ""), ""]
     if r.get("reason"):
         lines.append(f"Reason: {r['reason']}\n")
     for n in r.get("notes", []):

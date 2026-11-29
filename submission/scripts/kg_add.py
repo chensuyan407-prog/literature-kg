@@ -84,8 +84,13 @@ def _expand_item_quotes(item, paras):
     anchor = item.pop("anchor", None) or item.pop("quote_anchor", None)
     if anchor and (not item.get("quote") or len(item.get("quote", "")) < len(anchor) + 5):
         ptext = paras.get(pid, "")
-        item["quote"] = expand_anchor(anchor, ptext) if ptext else anchor
-    return item
+        if not ptext:
+            return f"paragraph_id {pid!r} was not found for anchor {anchor!r}"
+        quote = expand_anchor(anchor, ptext)
+        if quote == anchor and anchor not in ptext:
+            return f"anchor {anchor!r} did not match paragraph {pid!r}"
+        item["quote"] = quote
+    return None
 
 
 def main():
@@ -112,14 +117,25 @@ def main():
     paras = _load_corpus_paragraphs(a.work, a.source)
 
     new_entities = payload.get("entities", [])
+    anchor_errors = []
     for ent in new_entities:
         for m in ent.get("mentions", []):
-            _expand_item_quotes(m, paras)
-    existing.setdefault("entities", []).extend(new_entities)
+            err = _expand_item_quotes(m, paras)
+            if err:
+                anchor_errors.append(f"entity {ent.get('key') or ent.get('name')}: {err}")
 
     new_rels = payload.get("relations", [])
     for rel in new_rels:
-        _expand_item_quotes(rel, paras)
+        err = _expand_item_quotes(rel, paras)
+        if err:
+            anchor_errors.append(f"relation {rel.get('subject')} -{rel.get('predicate')}-> {rel.get('object')}: {err}")
+    if anchor_errors:
+        for err in anchor_errors:
+            print(f"kg_add: ERROR {err}", file=sys.stderr)
+        print(f"kg_add: rejected chunk before writing ({len(anchor_errors)} unresolved anchor(s))", file=sys.stderr)
+        return 2
+
+    existing.setdefault("entities", []).extend(new_entities)
     existing.setdefault("relations", []).extend(new_rels)
 
     new_nr = payload.get("not_reported", [])
