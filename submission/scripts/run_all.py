@@ -185,7 +185,23 @@ def main():
     uncertainty = list(notes.get("uncertainty", []))
     uncertainty += [f"{c['kind']}: {c.get('names') or c.get('abbreviation') or c.get('key')} — {c.get('reason', '')}" for c in g.get("conflicts", [])]
     uncertainty += [f"edge {e['id']} ({e['source_id']}): {'; '.join(e['flags'])}" for e in g.get("edges", []) if e.get("flags")]
-    kinds = {k for s in ing.get("sources", []) for k in (s.get("location_kind") or [])}
+    # non-fatal input degradations (e.g. a few figure-only PDF pages) are recorded, not treated as partial
+    uncertainty += [f"input: {w}" for w in ing.get("warnings", []) if "without text layer" in w]
+    # per-source relation accounting: rejections stay visible instead of silently downgrading the whole result
+    rejection_by_source = {}
+    for s in srcs:
+        sid = s["source_id"]
+        acc = sum(1 for e in g.get("edges", []) if e["source_id"] == sid and e["predicate"] != "AUTHOR_OF")
+        rej = sum(1 for r in g.get("rejected", []) if r.get("source_id") == sid and r.get("kind") == "relation")
+        rejection_by_source[sid] = {"relations_accepted": acc, "relations_rejected": rej}
+        if rej:
+            uncertainty.append(f"{sid}: {rej} relation candidate(s) rejected (quote / vocabulary / type check); accepted relations kept, see rejected[]")
+    # approximate (non-verbatim) quote matches are kept but must be visible to the reader
+    approx = [f"{x['id']} @ {ev.get('source_id')}:{ev.get('paragraph_id')}" for x in g.get("nodes", []) + g.get("edges", [])
+              for ev in x.get("evidence", []) if ev.get("match") == "approx"]
+    if approx:
+        uncertainty.append(f"{len(approx)} evidence quote(s) matched approximately, not verbatim (review): " + "; ".join(approx[:20]))
+    kinds ={k for s in ing.get("sources", []) for k in (s.get("location_kind") or [])}
     if kinds - {"pdf_text_layer"}:
         uncertainty.append("Locations with organiser paragraph IDs (JATS/JSON) or generated block IDs are not PDF page numbers.")
     if "pdf_text_layer" in kinds:
@@ -276,6 +292,7 @@ def main():
                             mf.write(f"# Literature KG Summary ({result['case_id']})\n\nStatus: {status}\nNodes: {len(result['nodes'])}, Edges: {len(result['edges'])}\n")
     result["artifacts"] = sorted(os.path.relpath(os.path.join(r, f), a.out).replace("\\", "/") for r, _, fs in os.walk(a.out) for f in fs if f != "result.json")
     result["output_contract_mapping"] = mapping
+    result["rejection_by_source"] = rejection_by_source
     write_json(os.path.join(a.out, "result.json"), result)
     rc_c = step([os.path.join(HERE, "check_result.py"), "--result", os.path.join(a.out, "result.json"), "--work", a.work], [])
     if rc_c != 0:

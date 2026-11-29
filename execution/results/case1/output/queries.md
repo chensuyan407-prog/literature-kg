@@ -4,6 +4,8 @@
 
 `predicate TESTED_ON,HAS_RESULT` → **ok** (28 nodes, 24 edges)
 
+**Answer:** 24 matching relations — paper-A: 15, paper-B: 9; strength: direct 24.
+
 | subject | predicate | object | paper | ¶ | strength | conditions | quote |
 |-|-|-|-|-|-|-|-|
 | magnetically modified activated carbon reference | HAS_RESULT | magnetic AC qmax for lactic acid 74.6 mg/g | paper-A | p-0040 | direct |  | “its maximum adsorption capacity for lactic acid was substantially lower (q max = 74.6 mg/g)” |
@@ -32,15 +34,17 @@
 | humic acid/reduced graphene oxide composite | TESTED_ON | phenol | paper-B | p-0028 | direct |  | “Phenol adsorption was evaluated as a preliminary functional test of the synthesized HA-rGO composite.” |
 
 Uncertain:
-- R:b3fdf59987: needs_review, subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:f4c2774b5a: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
 - R:2cfa5e2574: needs_review, subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:f4c2774b5a: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
 - R:40dcb0566e: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
 - R:47f2658b4f: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:b3fdf59987: needs_review, subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
 
 ### q2: Which isotherm / kinetic models fit each paper's data, and which model won under which sample?
 
 `predicate FITS,OUTPERFORMS,COMPARED_WITH` → **ok** (21 nodes, 22 edges)
+
+**Answer:** 22 matching relations — paper-A: 11, paper-B: 11; strength: direct 22.
 
 | subject | predicate | object | paper | ¶ | strength | conditions | quote |
 |-|-|-|-|-|-|-|-|
@@ -74,6 +78,8 @@ Uncertain:
 
 `neighbors pseudo-second-order model` → **ok** (8 nodes, 8 edges)
 
+**Answer:** 8 matching relations — paper-A: 3, paper-B: 5; strength: direct 8.
+
 | subject | predicate | object | paper | ¶ | strength | conditions | quote |
 |-|-|-|-|-|-|-|-|
 | pseudo-second-order kinetic model | FITS | PSO fit R2 > 0.99 for all acids | paper-A | p-0059 | direct |  | “The experimental data for all acids exhibited an excellent fit with the PSO model (R 2 > 0.99)” |
@@ -95,6 +101,8 @@ Uncertain:
 
 `path MGO HA-rGO composite` → **ok** (3 nodes, 2 edges)
 
+**Answer:** 2 matching relations — paper-A: 1, paper-B: 1; strength: direct 2.
+
 > a path through a shared concept node connects two papers' statements; it is navigation, not a combined finding
 
 | subject | predicate | object | paper | ¶ | strength | conditions | quote |
@@ -105,6 +113,8 @@ Uncertain:
 ### q5: Which mechanisms are invoked, and with what strength?
 
 `type Mechanism` → **ok** (12 nodes, 11 edges)
+
+**Answer:** 11 matching relations — paper-A: 5, paper-B: 6; strength: direct 4, hedged 7.
 
 | subject | predicate | object | paper | ¶ | strength | conditions | quote |
 |-|-|-|-|-|-|-|-|
@@ -121,17 +131,19 @@ Uncertain:
 | HA–rGO composite forms mainly through non-covalent interactions (paper B) | INVOLVES | π–π interactions | paper-B | p-0087 | hedged |  | “including π–π stacking of aromatic structures and hydrogen bonding between the functional groups of the components” |
 
 Uncertain:
-- R:e745caf967: hedged
-- R:6ef1c181b6: hedged
-- R:3fab2701d7: hedged
 - R:4fc67016ad: hedged
 - R:665966f364: hedged
+- R:e745caf967: hedged
+- R:6ef1c181b6: hedged
 - R:34b3eca17d: hedged
+- R:3fab2701d7: hedged
 - R:387b947927: hedged
 
 ### q6: Does any paper report BET surface area of the HA-rGO composite?
 
 `neighbors HA-rGO composite` predicate=CHARACTERIZED_BY source=paper-B → **ok** (7 nodes, 6 edges)
+
+**Answer:** 6 matching relations — paper-B: 6; strength: direct 6.
 
 | subject | predicate | object | paper | ¶ | strength | conditions | quote |
 |-|-|-|-|-|-|-|-|
@@ -156,6 +168,8 @@ Reason: no node named or aliased 'X-ray photoelectron spectroscopy' in paper-B
 ### q_shared: Which concepts occur in more than one paper, and what does each paper say about them (kept separate)?
 
 `shared ` → **ok** (25 nodes, 28 edges)
+
+**Answer:** 28 matching relations — paper-A: 11, paper-B: 17; strength: direct 21, hedged 7.
 
 > shared = same general concept term; paper-scoped samples, conditions and values are listed per paper and are not combined
 
@@ -197,17 +211,19 @@ Not merged across papers:
 - cross_paper_values_not_combined: None — same metric reported by different papers on different samples/conditions; compare only with each paper's conditions
 
 Uncertain:
-- R:6ef1c181b6: hedged
-- R:665966f364: hedged
-- R:387b947927: hedged
-- R:b113e63e89: hedged
-- R:e745caf967: hedged
-- R:3fab2701d7: hedged
 - R:4fc67016ad: hedged
+- R:e745caf967: hedged
+- R:387b947927: hedged
+- R:665966f364: hedged
+- R:3fab2701d7: hedged
+- R:6ef1c181b6: hedged
+- R:b113e63e89: hedged
 
 ### q_results: Which reported results (Measurement) exist per paper, with conditions and evidence?
 
 `type Measurement` → **ok** (57 nodes, 55 edges)
+
+**Answer:** 55 matching relations — paper-A: 31, paper-B: 24; strength: direct 51, hedged 3, indirect 1.
 
 | subject | predicate | object | paper | ¶ | strength | conditions | quote |
 |-|-|-|-|-|-|-|-|
@@ -268,19 +284,21 @@ Uncertain:
 | Langmuir qm phenol: HA–rGO 7.10, rGO 6.02, HA 4.65 mg/g | UNDER_CONDITION | static batch, 25 °C, phenol 0.5–15 mg/dm3, 0.1 g per 100 mL | paper-B | p-0028 | direct |  | “The experiments were performed under static batch conditions at 25 °C using freshly prepared aqueous phenol solutions with initial concentrations ranging from 0” |
 
 Uncertain:
-- R:b3fdf59987: needs_review, subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:f4c2774b5a: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:665966f364: hedged
-- R:387b947927: hedged
-- R:2cfa5e2574: needs_review, subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:40dcb0566e: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:47f2658b4f: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:f533c77089: indirect
 - R:4fc67016ad: hedged
+- R:2cfa5e2574: needs_review, subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:f4c2774b5a: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:387b947927: hedged
+- R:40dcb0566e: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:f533c77089: indirect
+- R:665966f364: hedged
+- R:47f2658b4f: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:b3fdf59987: needs_review, subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
 
 ### q_uncertain: Which relations are hedged, cited, flagged, rejected or in conflict?
 
 `uncertain ` → **ok** (23 nodes, 20 edges)
+
+**Answer:** 20 matching relations — paper-A: 6, paper-B: 14; strength: direct 11, hedged 8, indirect 1.
 
 | subject | predicate | object | paper | ¶ | strength | conditions | quote |
 |-|-|-|-|-|-|-|-|
@@ -306,22 +324,22 @@ Uncertain:
 | humic acid/reduced graphene oxide composite | USES | ultrasonic treatment | paper-B | p-0015 | direct ⚠ |  | “The composite was synthesized by ultrasonic treatment in an aqueous medium.” |
 
 Uncertain:
-- R:b3fdf59987: needs_review, subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:6ef1c181b6: hedged
-- R:f4c2774b5a: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:665966f364: hedged
-- R:47f2658b4f: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:34b3eca17d: hedged
-- R:387b947927: hedged
-- R:f533c77089: indirect
-- R:e745caf967: hedged
-- R:b113e63e89: hedged
-- R:2cfa5e2574: needs_review, subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:d864fd647c: needs_review, subject 'humic acid/reduced graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:05577cb609: needs_review, subject 'humic acid/reduced graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:b2e05b45a0: needs_review, object 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:7dbf743e4e: needs_review, object 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:4e1ef8e791: needs_review, subject 'humic acid/reduced graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
-- R:3fab2701d7: hedged
-- R:40dcb0566e: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
 - R:4fc67016ad: hedged
+- R:2cfa5e2574: needs_review, subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:f4c2774b5a: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:e745caf967: hedged
+- R:7dbf743e4e: needs_review, object 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:d864fd647c: needs_review, subject 'humic acid/reduced graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:4e1ef8e791: needs_review, subject 'humic acid/reduced graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:6ef1c181b6: hedged
+- R:05577cb609: needs_review, subject 'humic acid/reduced graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:387b947927: hedged
+- R:40dcb0566e: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:f533c77089: indirect
+- R:b113e63e89: hedged
+- R:b2e05b45a0: needs_review, object 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:665966f364: hedged
+- R:34b3eca17d: hedged
+- R:3fab2701d7: hedged
+- R:47f2658b4f: needs_review, subject 'magnetically modified graphene oxide composite' not named in the evidence paragraph (pronoun/inference?) -> needs_review
+- R:b3fdf59987: needs_review, subject 'rGO sample (Sigma-Aldrich)' not named in the evidence paragraph (pronoun/inference?) -> needs_review

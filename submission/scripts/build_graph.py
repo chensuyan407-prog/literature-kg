@@ -26,6 +26,26 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kglib import (CONCEPT_TYPES, ENTITY_TYPES, PREDICATES, STRENGTHS, HEDGE_RE, CITE_RE, VERSION,  # noqa: E402
                    read_json, read_jsonl, write_json, quote_match, name_key, is_abbrev, slug, short_hash,
                    jaccard, numbers_in, norm_text, squash, mentioned, distinct_jaccard, DESCRIPTIVE_TYPES)
+from kg_add import expand_anchor  # noqa: E402  - same anchor -> verbatim quote rule as kg_add.py
+
+
+def expand_anchors(ex, src, para_index):
+    """Accept `anchor` (first words of a sentence) wherever a `quote` is expected, so an extraction written
+    to the SKILL.md schema does not silently yield empty quotes. A quote that cannot be found stays a
+    normal, visible rejection."""
+    def fill(it):
+        if isinstance(it, dict) and not it.get("quote") and it.get("anchor"):
+            text = para_index.get((src, str(it.get("paragraph_id") or it.get("pid") or "")), {}).get("text", "")
+            it["quote"] = expand_anchor(it["anchor"], text) if text else it["anchor"]
+        return it
+    for e in ex.get("entities", []):
+        for m in (e.get("mentions") or e.get("evidence") or []):
+            fill(m)
+    for r in ex.get("relations", []):
+        fill(r)
+        for it in r.get("evidence") or []:
+            fill(it)
+
 
 TYPE_ALIASES = {"researcher": "Researcher", "author": "Researcher", "person": "Researcher", "material": "Material",
                 "chemical": "Material", "compound": "Material", "adsorbate": "Material", "adsorbent": "Material",
@@ -131,7 +151,10 @@ def _evlist(x):
             q = m.get("quote") or m.get("text") or m.get("span") or m.get("evidence") or ""
             if isinstance(q, list):
                 q = q[0] if q else ""
-            out.append({"paragraph_id": str(m.get("paragraph_id") or m.get("pid") or m.get("para_id") or m.get("paragraph") or m.get("location") or ""), "quote": str(q)})
+            item = {"paragraph_id": str(m.get("paragraph_id") or m.get("pid") or m.get("para_id") or m.get("paragraph") or m.get("location") or ""), "quote": str(q)}
+            if m.get("anchor"):  # kept so expand_anchors() can build the quote from it
+                item["anchor"] = str(m["anchor"])
+            out.append(item)
         elif isinstance(m, (list, tuple)) and len(m) >= 2:
             out.append({"paragraph_id": str(m[0]), "quote": str(m[1])})
     return out
@@ -236,6 +259,7 @@ def main():
             fixes.append(f"source_id {ex.get('source_id')!r} resolved to corpus id {src!r}")
         for fx in sorted(set(fixes)):
             warnings.append(f"{os.path.basename(f)}: auto-fix: {fx}")
+        expand_anchors(ex, src, para_index)
         if src in extractions:  # several part files per paper (paper-A.json, paper-A.part2.json, ...)
             for k in ("entities", "relations", "not_reported"):
                 extractions[src].setdefault(k, []).extend(ex.get(k) or [])

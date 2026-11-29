@@ -336,8 +336,9 @@ def t5_case(case_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--case", default=os.path.join(ROOT, "testdata", "case1"))
-    ap.add_argument("--out", default=os.path.join(ROOT, "tests", "results"))
+    # defaults point at the artifacts that exist in this repo (testdata/ and tests/ are not shipped)
+    ap.add_argument("--case", default=os.path.join(ROOT, "execution", "results", "case1"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "execution", "results", "tests"))
     a = ap.parse_args()
     tmp = tempfile.mkdtemp(prefix="kgtest_")
     rep = {}

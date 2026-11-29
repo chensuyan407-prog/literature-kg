@@ -89,14 +89,18 @@ Use `python` (or `python3` if `python` is absent) with the skill scripts directo
 | `INVOLVES` | `Sample, Material, Method, Conclusion` | `Mechanism` | process involves mechanism |
 | `APPLIED_TO` | `Method, Material, Sample, Model` | `Task, Material, Sample, Dataset` | applied to target / task |
 
-### Common `REJECTED` Reasons
-- `quote_not_found` / `quote_absent`: `quote` not found verbatim in `paragraph_id` (use `kg_add.py` with `anchor` or `find_text.py`).
-- `bad_predicate` / `type_mismatch`: subject or object entity type violates the predicate table above.
-- `missing_entity`: `subject` or `object` key/name not declared in `entities`.
-- `cross_paper_edge`: subject and object belong to different `source_id`s (forbidden).
-- `entity_not_mentioned`: quote does not mention the subject/object name or alias.
+### `REJECTED` reasons (exact strings written by `build_graph.py`; grep `rejected[].reason`)
+- `no mention quote found in the cited paragraph`: no entity `mentions` quote is verbatim in its `paragraph_id` (fix with `find_text.py`, or give `anchor`).
+- `relation quote not found in the cited paragraph`: relation `quote` / `anchor` does not match its `paragraph_id`.
+- `predicate '<X>' not in vocabulary [...]`: predicate not in the table above.
+- `<PRED> does not allow <TypeA> -> <TypeB>`: subject or object type violates the predicate table.
+- `subject/object key not found among accepted entities of <source>`: `subject`/`object` must be a `key` or `name` declared in `entities` of the same paper (its entity may itself have been rejected).
+- `missing name or unknown type`: entity without `name` or with a type outside the list.
+- Not rejections: `entity_not_mentioned`-style cases become `flags` / `needs_review` on the edge (visible in `uncertainty`); approximate quotes are accepted and listed in `uncertainty`.
+- `anchor` (first ~6 words) is expanded to a verbatim quote by `build_graph.py` as well as by `kg_add.py`.
 
 ## 5. Outputs & Failure Handling
 
-- `result.json` aligns `case_id`, `status` (`success|partial|failed`), `status_reason`, `output_contract` fields, inline `graph.nodes` / `graph.edges`, `queries`, `alignment`, `conflicts`, `rejected`, `not_reported`, `uncertainty`.
+- `result.json` aligns `case_id`, `status` (`success|partial|failed`), `status_reason`, `output_contract` fields, inline `graph.nodes` / `graph.edges`, `queries`, `alignment`, `conflicts`, `rejected`, `rejection_by_source`, `not_reported`, `uncertainty`.
+- `partial` is set for a missing paper's relations, fewer than 3 answered queries, unreadable input, or a required output field left null. Figure-only PDF pages (<=20% of a PDF) are a warning in `uncertainty`, not `partial`.
 - If `ingest` is `partial` (missing text, scanned/encrypted PDF), never fabricate content; mark `status: partial` and explain in `notes.json`.
